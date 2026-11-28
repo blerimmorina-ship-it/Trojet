@@ -16,6 +16,7 @@ const types = {
   ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
@@ -49,10 +50,29 @@ createServer((req, res) => {
   const ext = extname(file).toLowerCase();
   // HTML-ja kontrollohet çdo herë, që ndryshimet në faqe të duken menjëherë;
   // fotot, videot e tjerat ruhen në cache për 1 orë.
-  res.writeHead(200, {
+  const headers = {
     "Content-Type": types[ext] || "application/octet-stream",
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600"
-  });
+    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
+    "Accept-Ranges": "bytes"
+  };
+  const size = statSync(file).size;
+
+  // Kërkesat me Range (p.sh. Safari në iPhone për video) marrin vetëm pjesën e kërkuar.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  if (range && (range[1] || range[2])) {
+    let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+    let end = range[1] && range[2] ? Number(range[2]) : size - 1;
+    start = Math.max(0, start);
+    end = Math.min(end, size - 1);
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": `bytes */${size}` });
+      return res.end();
+    }
+    res.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+    return createReadStream(file, { start, end }).pipe(res);
+  }
+
+  res.writeHead(200, { ...headers, "Content-Length": size });
   createReadStream(file).pipe(res);
 }).listen(port, "0.0.0.0", () => {
   console.log(`Parcelimi web presentation running on port ${port}`);
