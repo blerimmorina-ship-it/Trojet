@@ -2705,7 +2705,7 @@
     const WHATSAPP_NUMBER = "19373367589";
     const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.82c2.16 0 4.19.84 5.72 2.37a8.05 8.05 0 0 1 2.37 5.72c0 4.46-3.63 8.09-8.1 8.09a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.11.82.83-3.04-.19-.31a8.03 8.03 0 0 1-1.24-4.28c0-4.46 3.63-8.09 8.1-8.09Zm4.66 10.02c-.25-.13-1.5-.74-1.73-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.81.99-.15.17-.3.19-.55.06-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.38-.78-1.88-.2-.49-.41-.43-.57-.43l-.49-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.43 1.03 2.6.13.17 1.77 2.71 4.3 3.8.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.2-.06-.11-.23-.17-.48-.3Z"/></svg>`;
 
-    // Numrat e telefonit në përshkrim bëhen link "tel:" që klienti të telefonojë me një klikim.
+    // Te Gllavatini numri i telefonit në përshkrim bëhet link "tel:" që klienti të telefonojë me një klikim.
     function linkPhones(text) {
       return text.replace(/\+383(?:[ ]?\d){8}/g, num => `<a class="tel-link" href="tel:${num.replace(/\s+/g, "")}">${num}</a>`);
     }
@@ -3016,7 +3016,7 @@
       const info = `
         <span class="property-kicker">${item.kicker}</span>
         <h3 id="propertyModalTitle">${item.title}</h3>
-        <p class="modal-desc">${linkPhones(item.desc)}</p>
+        <p class="modal-desc">${item.key === "gllavatin" ? linkPhones(item.desc) : item.desc}</p>
         <div class="modal-figures">${figures}</div>
         ${features}
         <div class="modal-meta">
