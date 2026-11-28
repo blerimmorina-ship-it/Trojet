@@ -1621,6 +1621,12 @@
     .modal-gallery-stage { position: relative; }
     /* Videoja si slajdi i parë i galerisë: vertikale, e plotë (contain) mbi sfond të zi. */
     .modal-gallery-main[hidden] { display: none; }
+    .modal-layout .modal-gallery-main.is-contain,
+    .modal--wide .modal-media .modal-gallery-main.is-contain,
+    .modal-gallery-main.is-contain {
+      object-fit: contain;
+      background: #0e1816;
+    }
     .modal-layout .modal-gallery-video,
     .modal--wide .modal-media .modal-gallery-video,
     .modal-gallery-video {
@@ -2717,6 +2723,11 @@
           "web-prezantim-assets/parcela/gllavatin-rruga-1.webp",
           "web-prezantim-assets/parcela/gllavatin-rruga-2.webp"
         ],
+        // Hartat e rrugëve janë katrore: shfaqen të plota (pa u prerë) në galeri.
+        fullImages: [
+          "web-prezantim-assets/parcela/gllavatin-rruga-1.webp",
+          "web-prezantim-assets/parcela/gllavatin-rruga-2.webp"
+        ],
         mapHref: "https://goo.gl/maps/fMWXRLxi2hnZ4B4U8"
       },
       {
@@ -2949,6 +2960,7 @@
 
     let galleryImages = [];
     let galleryIndex = 0;
+    let galleryFullImages = [];
 
     function setGalleryImage(index) {
       if (!galleryImages.length) return;
@@ -2959,6 +2971,7 @@
       if (main) {
         main.hidden = isVid;
         if (!isVid) main.src = src;
+        main.classList.toggle("is-contain", galleryFullImages.includes(src));
       }
       const video = propertyModalBody.querySelector("#modalGalleryVideo");
       if (video) {
@@ -3128,6 +3141,7 @@
       if (gallery) {
         propertyModalBody.innerHTML = `<div class="modal-layout"><div class="modal-media">${gallery}</div><div class="modal-info">${info}</div></div>`;
         galleryImages = media;
+        galleryFullImages = item.fullImages || [];
       } else {
         propertyModalBody.innerHTML = `<div class="modal-solo">${info}</div>`;
         galleryImages = [];
