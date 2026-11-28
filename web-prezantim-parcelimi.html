@@ -1493,8 +1493,31 @@
       color: var(--muted);
       font-size: 15px;
     }
+    .modal-subtitle {
+      margin: 6px 0 0;
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .modal-note {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fbf3e6;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .modal-call {
+      margin: 10px 0 0;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 800;
+    }
     .modal-desc .tel-link,
-    .modal-desc-list .tel-link {
+    .modal-desc-list .tel-link,
+    .modal-call .tel-link {
       color: var(--gold);
       font-weight: 700;
       white-space: nowrap;
@@ -2663,20 +2686,23 @@
           { value: "€20,000", label: "Parcela 5 ari · 4 ari €16,000" }
         ],
         ref: "3 parcela · P-70202017-00025/26/27-0",
+        modalTitle: "🏡 TOKË PËR SHTËPI FAMILJARE – VUSHTRRI",
+        subtitle: "Paguaj me 4 këste, pa kamatë – direkt nga pronari",
         descList: [
-          "Shitet direkt nga pronari",
-          "Pa shpenzime agjencie",
-          "Pa kamatë",
-          "Pagesë në 4 këste",
+          "Pagesë në 4 këste, pa kamatë",
+          "Shitet direkt nga pronari, pa shpenzime agjencie",
           "Blerë nga AKP me dokumente të rregullta",
-          "Tokë gjithsej 38 ari",
+          "Çmimi €4,000 për ari",
+          "Parcela 5 ari: €20,000",
+          "Parcela 4 ari: €16,000",
           "Qasje direkte në rrugë të asfaltuar dhe rrugë e brendshme",
-          "Për shtëpi familjare",
-          "Çmimi €4,000 për ari: parcela 5 ari €20,000 dhe parcela 4 ari €16,000",
-          "Prishtinë Qendër – Vushtrri përmes Obiliqit: 33 minuta · 23 km",
-          "Prishtinë Qendër – Vushtrri përmes Millosheves: 40 minuta · 30 km",
-          "Për blerës serioz — telefononi: +383 49 594 939"
+          "Ideale për shtëpi familjare",
+          "Vetëm 33 minuta nga Prishtina Qendër (23 km përmes Obiliqit)",
+          "Ose 40 minuta (30 km) përmes Millosheves – rrethi i Pestovës",
+          "Gjithsej vetëm 38 ari, pra numri i parcelave është i kufizuar"
         ],
+        descNote: "⏳ Kush vjen i pari, zgjedh parcelën më të mirë. Kur shitet një parcelë, nuk kthehet më.",
+        callLine: "📞 Për blerës seriozë, telefononi sot: +383 49 594 939",
         video: "web-prezantim-assets/video/gllavatin-story-6-parcela.mp4",
         thumb: "web-prezantim-assets/parcela/gllavatin-6-parcela.webp",
         images: [
@@ -3072,10 +3098,13 @@
       const metaLabel = item.house ? "Adresa" : "Numri kadastral";
       const info = `
         <span class="property-kicker">${item.kicker}</span>
-        <h3 id="propertyModalTitle">${item.title}</h3>
+        <h3 id="propertyModalTitle">${item.modalTitle || item.title}</h3>
+        ${item.subtitle ? `<p class="modal-subtitle">${item.subtitle}</p>` : ""}
         ${item.descList
           ? `<ul class="modal-features modal-desc-list">${item.descList.map(line => `<li>${item.key === "gllavatin" ? linkPhones(line) : line}</li>`).join("")}</ul>`
           : `<p class="modal-desc">${item.desc}</p>`}
+        ${item.descNote ? `<p class="modal-note">${item.descNote}</p>` : ""}
+        ${item.callLine ? `<p class="modal-call">${item.key === "gllavatin" ? linkPhones(item.callLine) : item.callLine}</p>` : ""}
         <div class="modal-figures">${figures}</div>
         ${features}
         <div class="modal-meta">
