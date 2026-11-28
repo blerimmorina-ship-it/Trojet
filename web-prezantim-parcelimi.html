@@ -2686,6 +2686,8 @@
           { value: "€20,000", label: "Parcela 5 ari · 4 ari €16,000" }
         ],
         ref: "3 parcela · P-70202017-00025/26/27-0",
+        cardKicker: "Tokë në Gllavatin",
+        cardTitle: "Prishtinë – Vushtrri",
         modalTitle: "🏡 TOKË PËR SHTËPI FAMILJARE – VUSHTRRI",
         subtitle: "Paguaj me 4 këste, pa kamatë – direkt nga pronari",
         descList: [
@@ -2905,7 +2907,7 @@
       const thumb = item.thumb
         ? `<div class="property-thumb"><img src="${item.thumb}" alt="${item.title}" loading="lazy"></div>`
         : "";
-      const [place, ...cityParts] = item.kicker.split("·").map(part => part.trim());
+      const [place, ...cityParts] = (item.cardKicker || item.kicker).split("·").map(part => part.trim());
       const city = cityParts.join(" · ");
       return `
         <div class="property-card-wrap">
@@ -2915,7 +2917,7 @@
               <span class="property-kicker">${place}</span>
               ${city ? `<span class="property-city">${city}</span>` : ""}
             </div>
-            <h3>${item.title}</h3>
+            <h3>${item.cardTitle || item.title}</h3>
             <div class="property-meta">
               <div><b>${item.area}</b><span>Sipërfaqja${note}</span></div>
               <div><b>${item.perAri}</b><span>${item.priceLabel || "Çmimi për ari"}</span></div>
