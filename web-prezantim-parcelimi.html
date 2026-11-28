@@ -2664,19 +2664,20 @@
         ],
         ref: "3 parcela · P-70202017-00025/26/27-0",
         descList: [
-          "Tokë gjithsej 38 ari në Gllavatin",
-          "Vetëm 23 minuta nga Ambasada Amerikane",
-          "Prishtinë – Vushtrri përmes Obiliqit: 33 minuta · 23 km",
-          "Prishtinë – Vushtrri përmes Millosheves: 40 minuta · 30 km",
-          "Ndahet në 6 parcela: 5 parcela nga 5 ari · 1 parcelë 4 ari",
-          "Rrugë e brendshme dhe qasje direkte në rrugë të asfaltuar",
-          "Ideale për shtëpi familjare",
-          "Çmimi €4,000 për ari: parcela 5 ari €20,000 · parcela 4 ari €16,000",
-          "Pagesë në 4 këste pa kamatë",
-          "Shitet direkt nga pronari, pa shpenzime agjencie",
+          "Shitet direkt nga pronari",
+          "Pa shpenzime agjencie",
+          "Pa kamatë",
+          "Pagesë në 4 këste",
           "Blerë nga AKP me dokumente të rregullta",
+          "Tokë gjithsej 38 ari",
+          "Qasje direkte në rrugë të asfaltuar dhe rrugë e brendshme",
+          "Për shtëpi familjare",
+          "Çmimi €4,000 për ari: parcela 5 ari €20,000 dhe parcela 4 ari €16,000",
+          "Prishtinë Qendër – Vushtrri përmes Obiliqit: 33 minuta · 23 km",
+          "Prishtinë Qendër – Vushtrri përmes Millosheves: 40 minuta · 30 km",
           "Për blerës serioz — telefononi: +383 49 594 939"
         ],
+        mapLabel: "Lokacioni i pronës",
         video: "web-prezantim-assets/video/gllavatin-story-6-parcela.mp4",
         thumb: "web-prezantim-assets/parcela/gllavatin-6-parcela.webp",
         images: [
@@ -3083,7 +3084,7 @@
         </div>
         <div class="modal-actions">
           ${planBtn}
-          <a class="map-link" href="${item.mapHref}" target="_blank" rel="noopener">Hap hartën</a>
+          <a class="map-link" href="${item.mapHref}" target="_blank" rel="noopener">${item.mapLabel || "Hap hartën"}</a>
           <a class="wa-link" href="${waHref(item)}" target="_blank" rel="noopener">${waIcon}WhatsApp</a>
           <button type="button" class="share-btn share-link" data-share="${item.key}">${shareIcon}Shpërndaje pronën</button>
         </div>
