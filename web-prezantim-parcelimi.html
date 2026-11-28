@@ -2991,7 +2991,7 @@
       }
     }
 
-    // Videoja (nëse ka) është slajdi i parë i galerisë; lightbox-i tregon vetëm fotot.
+    // Videoja (nëse ka) është slajdi i fundit i galerisë, pas fotove; lightbox-i tregon vetëm fotot.
     function isVideoSrc(src) { return /\.mp4(#.*)?$/i.test(src || ""); }
     function lightboxImages() { return galleryImages.filter(src => !isVideoSrc(src)); }
 
@@ -3080,7 +3080,7 @@
         ? `<a class="primary" href="${item.planHref}" data-goto-plan>Shiko masterplanin 3D</a>`
         : "";
       const media = item.images && item.images.length
-        ? (item.video ? [item.video, ...item.images] : item.images.slice())
+        ? (item.video ? [...item.images, item.video] : item.images.slice())
         : [];
       const multiImage = media.length > 1;
       const galleryNav = multiImage
@@ -3099,8 +3099,8 @@
         ? `
         <div class="modal-gallery">
           <div class="modal-gallery-stage">
-            <img class="modal-gallery-main" id="modalGalleryMain" src="${item.images[0]}" alt="${item.title}" loading="lazy"${item.video ? " hidden" : ""}>
-            ${item.video ? `<video class="modal-gallery-main modal-gallery-video" id="modalGalleryVideo" src="${item.video}#t=2.5" controls playsinline preload="metadata"></video>` : ""}
+            <img class="modal-gallery-main" id="modalGalleryMain" src="${item.images[0]}" alt="${item.title}" loading="lazy">
+            ${item.video ? `<video class="modal-gallery-main modal-gallery-video" id="modalGalleryVideo" src="${item.video}#t=2.5" controls playsinline preload="metadata" hidden></video>` : ""}
             ${galleryNav}
           </div>
           ${galleryThumbs}
