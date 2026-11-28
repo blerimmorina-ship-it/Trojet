@@ -46,9 +46,12 @@ createServer((req, res) => {
     return send(res, 404, "Not found");
   }
 
+  const ext = extname(file).toLowerCase();
+  // HTML-ja kontrollohet çdo herë, që ndryshimet në faqe të duken menjëherë;
+  // fotot, videot e tjerat ruhen në cache për 1 orë.
   res.writeHead(200, {
-    "Content-Type": types[extname(file).toLowerCase()] || "application/octet-stream",
-    "Cache-Control": "public, max-age=3600"
+    "Content-Type": types[ext] || "application/octet-stream",
+    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600"
   });
   createReadStream(file).pipe(res);
 }).listen(port, "0.0.0.0", () => {
