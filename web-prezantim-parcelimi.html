@@ -1493,7 +1493,8 @@
       color: var(--muted);
       font-size: 15px;
     }
-    .modal-desc .tel-link {
+    .modal-desc .tel-link,
+    .modal-desc-list .tel-link {
       color: var(--gold);
       font-weight: 700;
       white-space: nowrap;
@@ -1592,15 +1593,39 @@
     }
     .modal-gallery { margin-top: 16px; }
     .modal-gallery-stage { position: relative; }
-    .modal-video {
-      display: block;
-      width: 100%;
-      max-width: 320px;
-      max-height: 72vh;
-      margin: 14px auto 0;
-      border-radius: 8px;
+    /* Videoja si slajdi i parë i galerisë: vertikale, e plotë (contain) mbi sfond të zi. */
+    .modal-gallery-main[hidden] { display: none; }
+    .modal-layout .modal-gallery-video,
+    .modal--wide .modal-media .modal-gallery-video,
+    .modal-gallery-video {
+      object-fit: contain;
       background: #000;
+      cursor: auto;
     }
+    @media (max-width: 760px) {
+      .modal-layout .modal-gallery-video,
+      .modal--wide .modal-media .modal-gallery-video,
+      .modal-gallery-video {
+        aspect-ratio: 9 / 16;
+        height: auto;
+        max-height: 72vh;
+      }
+    }
+    .modal-gallery-stage.is-video .gallery-counter { bottom: auto; top: 12px; }
+    .modal-thumb--video { position: relative; background: #000; }
+    .modal-thumb--video video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .thumb-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
+      background: rgba(0, 0, 0, .25);
+    }
+    .modal-features.modal-desc-list { margin-top: 12px; gap: 7px; }
+    .modal-features.modal-desc-list li { font-size: 14.5px; font-weight: 600; color: var(--ink); }
     .modal-gallery-main {
       display: block;
       width: 100%;
@@ -2638,10 +2663,19 @@
           { value: "€20,000", label: "Parcela 5 ari · 4 ari €16,000" }
         ],
         ref: "3 parcela · P-70202017-00025/26/27-0",
-        desc: "Tokë gjithsej 38 ari në Gllavatin, vetëm 23 minuta nga Ambasada Amerikane. Ndahet në 6 parcela (5 parcela nga 5 ari dhe 1 parcelë 4 ari) me rrugë të brendshme dhe qasje direkte në rrugë të asfaltuar — ideale për shtëpi familjare. Çmimi €4,000 për ari: parcela 5 ari kushton €20,000, ndërsa parcela 4 ari €16,000 — me pagesë në 4 këste pa kamatë. Shitet direkt nga pronari, pa shpenzime agjencie. Blerë nga AKP me dokumente të rregullta. Për blerës serioz — telefononi: +383 49 594 939.",
-        features: [
+        descList: [
+          "Tokë gjithsej 38 ari në Gllavatin",
+          "Vetëm 23 minuta nga Ambasada Amerikane",
           "Prishtinë – Vushtrri përmes Obiliqit: 33 minuta · 23 km",
-          "Prishtinë – Vushtrri përmes Millosheves: 40 minuta · 30 km"
+          "Prishtinë – Vushtrri përmes Millosheves: 40 minuta · 30 km",
+          "Ndahet në 6 parcela: 5 parcela nga 5 ari · 1 parcelë 4 ari",
+          "Rrugë e brendshme dhe qasje direkte në rrugë të asfaltuar",
+          "Ideale për shtëpi familjare",
+          "Çmimi €4,000 për ari: parcela 5 ari €20,000 · parcela 4 ari €16,000",
+          "Pagesë në 4 këste pa kamatë",
+          "Shitet direkt nga pronari, pa shpenzime agjencie",
+          "Blerë nga AKP me dokumente të rregullta",
+          "Për blerës serioz — telefononi: +383 49 594 939"
         ],
         video: "web-prezantim-assets/video/gllavatin-story-6-parcela.mp4",
         thumb: "web-prezantim-assets/parcela/gllavatin-6-parcela.webp",
@@ -2888,8 +2922,20 @@
     function setGalleryImage(index) {
       if (!galleryImages.length) return;
       galleryIndex = (index + galleryImages.length) % galleryImages.length;
+      const src = galleryImages[galleryIndex];
+      const isVid = isVideoSrc(src);
       const main = propertyModalBody.querySelector("#modalGalleryMain");
-      if (main) main.src = galleryImages[galleryIndex];
+      if (main) {
+        main.hidden = isVid;
+        if (!isVid) main.src = src;
+      }
+      const video = propertyModalBody.querySelector("#modalGalleryVideo");
+      if (video) {
+        video.hidden = !isVid;
+        if (!isVid) video.pause();
+      }
+      const stage = propertyModalBody.querySelector(".modal-gallery-stage");
+      if (stage) stage.classList.toggle("is-video", isVid);
       const counter = propertyModalBody.querySelector("#galleryCounter");
       if (counter) counter.textContent = galleryIndex + 1;
       const thumbs = propertyModalBody.querySelectorAll(".modal-thumb");
@@ -2900,6 +2946,10 @@
         strip.scrollLeft = activeThumb.offsetLeft - strip.clientWidth / 2 + activeThumb.clientWidth / 2;
       }
     }
+
+    // Videoja (nëse ka) është slajdi i parë i galerisë; lightbox-i tregon vetëm fotot.
+    function isVideoSrc(src) { return /\.mp4(#.*)?$/i.test(src || ""); }
+    function lightboxImages() { return galleryImages.filter(src => !isVideoSrc(src)); }
 
     function galleryNext() { setGalleryImage(galleryIndex + 1); }
     function galleryPrev() { setGalleryImage(galleryIndex - 1); }
@@ -2915,18 +2965,20 @@
     }
 
     function renderLightbox() {
-      if (!lightboxEl || !galleryImages.length) return;
-      const multi = galleryImages.length > 1;
-      lightboxEl.querySelector(".lightbox-img").src = galleryImages[lightboxIndex];
+      const images = lightboxImages();
+      if (!lightboxEl || !images.length) return;
+      const multi = images.length > 1;
+      lightboxEl.querySelector(".lightbox-img").src = images[lightboxIndex];
       const counter = lightboxEl.querySelector(".lightbox-counter");
-      counter.textContent = `${lightboxIndex + 1} / ${galleryImages.length}`;
+      counter.textContent = `${lightboxIndex + 1} / ${images.length}`;
       counter.style.display = multi ? "" : "none";
       lightboxEl.querySelectorAll(".lightbox-nav").forEach(b => { b.style.display = multi ? "" : "none"; });
     }
 
     function lightboxStep(delta) {
-      if (!galleryImages.length) return;
-      lightboxIndex = (lightboxIndex + delta + galleryImages.length) % galleryImages.length;
+      const count = lightboxImages().length;
+      if (!count) return;
+      lightboxIndex = (lightboxIndex + delta + count) % count;
       renderLightbox();
     }
 
@@ -2936,7 +2988,7 @@
       // Modali vetë e mban overflow-in e trupit të bllokuar; e rikthejmë atë gjendje.
       document.body.style.overflow = propertyModal.classList.contains("open") ? "hidden" : "";
       // Sinkronizo galerinë e modalit me foton e fundit të parë.
-      setGalleryImage(lightboxIndex);
+      setGalleryImage(galleryImages.indexOf(lightboxImages()[lightboxIndex]));
     }
 
     function openLightbox(index) {
@@ -2971,7 +3023,7 @@
           if (Math.abs(dx) > 45) lightboxStep(dx < 0 ? 1 : -1);
         }, { passive: true });
       }
-      lightboxIndex = index;
+      lightboxIndex = Math.max(0, lightboxImages().indexOf(galleryImages[index]));
       renderLightbox();
       lightboxEl.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -2983,26 +3035,31 @@
       const planBtn = item.lagje
         ? `<a class="primary" href="${item.planHref}" data-goto-plan>Shiko masterplanin 3D</a>`
         : "";
-      const multiImage = item.images && item.images.length > 1;
+      const media = item.images && item.images.length
+        ? (item.video ? [item.video, ...item.images] : item.images.slice())
+        : [];
+      const multiImage = media.length > 1;
       const galleryNav = multiImage
         ? `<button type="button" class="gallery-nav gallery-prev" aria-label="Foto e mëparshme">‹</button>
             <button type="button" class="gallery-nav gallery-next" aria-label="Foto tjetër">›</button>
-            <span class="gallery-counter"><span id="galleryCounter">1</span> / ${item.images.length}</span>`
+            <span class="gallery-counter"><span id="galleryCounter">1</span> / ${media.length}</span>`
         : "";
       const galleryThumbs = multiImage
         ? `<div class="modal-thumbs">
-            ${item.images.map((src, i) => `<button type="button" class="modal-thumb${i === 0 ? " active" : ""}" data-index="${i}"><img src="${src}" alt="${item.title} — foto ${i + 1}" loading="lazy"></button>`).join("")}
+            ${media.map((src, i) => isVideoSrc(src)
+              ? `<button type="button" class="modal-thumb modal-thumb--video${i === 0 ? " active" : ""}" data-index="${i}" aria-label="${item.title} — video"><video src="${src}#t=2.5" muted playsinline preload="metadata"></video><span class="thumb-play" aria-hidden="true">▶</span></button>`
+              : `<button type="button" class="modal-thumb${i === 0 ? " active" : ""}" data-index="${i}"><img src="${src}" alt="${item.title} — foto ${i}" loading="lazy"></button>`).join("")}
           </div>`
         : "";
       const gallery = item.images && item.images.length
         ? `
         <div class="modal-gallery">
           <div class="modal-gallery-stage">
-            <img class="modal-gallery-main" id="modalGalleryMain" src="${item.images[0]}" alt="${item.title}" loading="lazy">
+            <img class="modal-gallery-main" id="modalGalleryMain" src="${item.images[0]}" alt="${item.title}" loading="lazy"${item.video ? " hidden" : ""}>
+            ${item.video ? `<video class="modal-gallery-main modal-gallery-video" id="modalGalleryVideo" src="${item.video}#t=2.5" controls playsinline preload="metadata"></video>` : ""}
             ${galleryNav}
           </div>
           ${galleryThumbs}
-          ${item.video ? `<video class="modal-video" src="${item.video}#t=2.5" controls playsinline preload="metadata"></video>` : ""}
         </div>` : "";
       const figures = (item.modalFigures || [
         { value: item.area, label: "Sipërfaqja" },
@@ -3016,7 +3073,9 @@
       const info = `
         <span class="property-kicker">${item.kicker}</span>
         <h3 id="propertyModalTitle">${item.title}</h3>
-        <p class="modal-desc">${item.key === "gllavatin" ? linkPhones(item.desc) : item.desc}</p>
+        ${item.descList
+          ? `<ul class="modal-features modal-desc-list">${item.descList.map(line => `<li>${item.key === "gllavatin" ? linkPhones(line) : line}</li>`).join("")}</ul>`
+          : `<p class="modal-desc">${item.desc}</p>`}
         <div class="modal-figures">${figures}</div>
         ${features}
         <div class="modal-meta">
@@ -3034,7 +3093,7 @@
       propertyModal.classList.add("overlay--full");
       if (gallery) {
         propertyModalBody.innerHTML = `<div class="modal-layout"><div class="modal-media">${gallery}</div><div class="modal-info">${info}</div></div>`;
-        galleryImages = item.images.slice();
+        galleryImages = media;
       } else {
         propertyModalBody.innerHTML = `<div class="modal-solo">${info}</div>`;
         galleryImages = [];
