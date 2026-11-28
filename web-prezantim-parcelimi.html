@@ -1493,11 +1493,15 @@
       color: var(--muted);
       font-size: 15px;
     }
+    .property-kicker--lg {
+      min-height: 34px;
+      padding: 0 14px;
+      font-size: 15px;
+    }
     .modal-subtitle {
-      margin: 6px 0 0;
-      color: var(--gold);
-      font-size: 16px;
-      font-weight: 800;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
     }
     .modal-note {
       margin: 14px 0 0;
@@ -1510,10 +1514,9 @@
       line-height: 1.45;
     }
     .modal-call {
-      margin: 10px 0 0;
-      color: var(--ink);
-      font-size: 15.5px;
-      font-weight: 800;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
     }
     .modal-desc .tel-link,
     .modal-desc-list .tel-link,
@@ -1648,7 +1651,7 @@
       background: rgba(0, 0, 0, .25);
     }
     .modal-features.modal-desc-list { margin-top: 12px; gap: 7px; }
-    .modal-features.modal-desc-list li { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .modal-features.modal-desc-list li { font-size: 15px; font-weight: 400; color: var(--muted); }
     .modal-gallery-main {
       display: block;
       width: 100%;
@@ -2688,8 +2691,9 @@
         ref: "3 parcela · P-70202017-00025/26/27-0",
         cardKicker: "Tokë në Gllavatin",
         cardTitle: "Prishtinë – Vushtrri",
-        modalTitle: "🏡 TOKË PËR SHTËPI FAMILJARE – VUSHTRRI",
-        subtitle: "Paguaj me 4 këste, pa kamatë – direkt nga pronari",
+        modalTitle: "Tokë – 6 Parcela",
+        subtitle: "Bleje direkt nga pronari, e ke pa shpenzime agjencie",
+        kickerLarge: true,
         descList: [
           "Pagesë në 4 këste, pa kamatë",
           "Shitet direkt nga pronari, pa shpenzime agjencie",
@@ -2703,8 +2707,7 @@
           "Ose 40 minuta (30 km) përmes Millosheves – rrethi i Pestovës",
           "Gjithsej vetëm 38 ari, pra numri i parcelave është i kufizuar"
         ],
-        descNote: "⏳ Kush vjen i pari, zgjedh parcelën më të mirë. Kur shitet një parcelë, nuk kthehet më.",
-        callLine: "📞 Për blerës seriozë, telefononi sot: +383 49 594 939",
+        callLine: "Për blerës seriozë, telefononi sot: +383 49 594 939",
         video: "web-prezantim-assets/video/gllavatin-story-6-parcela.mp4",
         thumb: "web-prezantim-assets/parcela/gllavatin-6-parcela.webp",
         images: [
@@ -3099,7 +3102,7 @@
         : "";
       const metaLabel = item.house ? "Adresa" : "Numri kadastral";
       const info = `
-        <span class="property-kicker">${item.kicker}</span>
+        <span class="property-kicker${item.kickerLarge ? " property-kicker--lg" : ""}">${item.kicker}</span>
         <h3 id="propertyModalTitle">${item.modalTitle || item.title}</h3>
         ${item.subtitle ? `<p class="modal-subtitle">${item.subtitle}</p>` : ""}
         ${item.descList
