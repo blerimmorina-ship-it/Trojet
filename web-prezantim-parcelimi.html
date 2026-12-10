@@ -128,7 +128,7 @@
             { "@type": "Offer", "name": "Parcela P8 - 6 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "P8", "category": "Truall dhe parcelë rezidenciale", "additionalProperty": { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "600 m² / 6 ari" } } },
             { "@type": "Offer", "name": "Parcela P10 - 6 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "P10", "category": "Truall dhe parcelë rezidenciale", "additionalProperty": { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "600 m² / 6 ari" } } },
             { "@type": "Offer", "name": "Parcela P11 - 6 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "P11", "category": "Truall dhe parcelë rezidenciale", "additionalProperty": { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "600 m² / 6 ari" } } },
-            { "@type": "Offer", "name": "Tokë në Lebanë, Prishtinë - 29 ari", "price": "174000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Lebanë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "2,897 m² / 29 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-71914043-00058-2" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Prishtinë (Lebanë)" } ] } },
+            { "@type": "Offer", "name": "Tokë në Lebanë, Prishtinë - 29 ari", "price": "174000", "priceCurrency": "EUR", "availability": "https://schema.org/SoldOut", "itemOffered": { "@type": "Product", "name": "Tokë në Lebanë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "2,897 m² / 29 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-71914043-00058-2" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Prishtinë (Lebanë)" } ] } },
             { "@type": "Offer", "name": "Parcelë 5 ari në Gllavatin, Prishtinë – Vushtrri (6 parcela, gjithsej 38 ari)", "price": "20000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Gllavatin", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "≈3,800 m² / 38 ari (≈20 m × 190 m)" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70202017-00025-0, P-70202017-00026-0, P-70202017-00027-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Vushtrri (Gllavatin)" } ] } },
             { "@type": "Offer", "name": "Tokë në Devë, Gjakovë - 12 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Devë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "1,210 m² / 12 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70705020-00705-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Gjakovë (Devë)" } ] } },
             { "@type": "Offer", "name": "Tokë në Budrikë e Epërme, Viti - 67 ari", "price": "33500", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Budrikë e Epërme", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "6,749 m² / 67 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70101012-00924-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Viti (Budrikë e Epërme)" } ] } },
@@ -1063,6 +1063,31 @@
       transition: transform .35s ease;
     }
     .property-card:hover .property-thumb img { transform: scale(1.05); }
+    /* Sold property: faded, not clickable, green stamp over the photo */
+    .property-card.is-sold { cursor: default; }
+    .property-card.is-sold:hover { transform: none; border-color: var(--line); box-shadow: 0 16px 46px rgba(24, 42, 36, .07); }
+    .property-card.is-sold .property-thumb { position: relative; }
+    .property-card.is-sold .property-thumb img { filter: grayscale(.85) brightness(1.08); opacity: .45; transform: none; }
+    .property-card.is-sold > :not(.property-thumb):not(.sold-note) { opacity: .5; }
+    .sold-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      padding: 8px 22px 7px;
+      border: 4px solid #1FA45B;
+      border-radius: 10px;
+      background: rgba(244, 255, 248, .92);
+      box-shadow: inset 0 0 0 3px rgba(244, 255, 248, .92), inset 0 0 0 5px #1FA45B, 0 10px 26px rgba(0, 0, 0, .18);
+      color: #1FA45B;
+      font-family: Manrope, Inter, sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .property-more.sold-note { color: #1FA45B; }
     .property-top {
       display: flex;
       align-items: center;
@@ -2669,6 +2694,8 @@
       },
       {
         key: "lebane",
+        // E shitur: karta shfaqet e zbehur me vulë të gjelbër dhe nuk hapet.
+        sold: true,
         kicker: "Lebanë · Prishtinë",
         title: "Tokë në Lebanë",
         area: "29 ari",
@@ -2755,18 +2782,18 @@
           "Është vetëm një parcelë, pra vetëm një blerës. Kush vjen i pari, e merr."
         ],
         callLine: "Për blerës seriozë, telefononi sot: +383 49 594 939",
-        thumb: "web-prezantim-assets/parcela/deve-thumb-panorama.jpg",
+        thumb: "web-prezantim-assets/parcela/deve-thumb-foto.jpg",
         images: [
-          "web-prezantim-assets/parcela/deve-panorama-1.jpg",
-          "web-prezantim-assets/parcela/deve-panorama-2.jpg",
-          "web-prezantim-assets/parcela/deve-pamja-nga-oborri.jpg",
-          "web-prezantim-assets/parcela/deve-parcela.jpg",
+          "web-prezantim-assets/parcela/deve-foto-reale.jpg",
+          "web-prezantim-assets/parcela/deve-satelit.jpg",
+          "web-prezantim-assets/parcela/deve-kadastra.jpg",
           "web-prezantim-assets/parcela/deve-vizualizim-vila.jpg",
           "web-prezantim-assets/parcela/deve-vizualizim-restorant.jpg"
         ],
-        // Harta kadastrale dhe vizualizimet (me shënimin "ilustrues") shfaqen të plota, pa u prerë.
+        // Hartat dhe vizualizimet (me shënimin "ilustrues") shfaqen të plota, pa u prerë.
         fullImages: [
-          "web-prezantim-assets/parcela/deve-parcela.jpg",
+          "web-prezantim-assets/parcela/deve-satelit.jpg",
+          "web-prezantim-assets/parcela/deve-kadastra.jpg",
           "web-prezantim-assets/parcela/deve-vizualizim-vila.jpg",
           "web-prezantim-assets/parcela/deve-vizualizim-restorant.jpg"
         ],
@@ -2958,7 +2985,33 @@
       openShareMenu(anchor, item);
     }
 
+    function soldCard(item) {
+      const [place, ...cityParts] = (item.cardKicker || item.kicker).split("·").map(part => part.trim());
+      const city = cityParts.join(" · ");
+      return `
+        <div class="property-card-wrap">
+          <div class="property-card is-sold" aria-label="${item.title} – e shitur">
+            <div class="property-thumb">
+              ${item.thumb ? `<img src="${item.thumb}" alt="${item.title}" loading="lazy">` : ""}
+              <span class="sold-stamp">E shitur</span>
+            </div>
+            <div class="property-top">
+              <span class="property-kicker">${place}</span>
+              ${city ? `<span class="property-city">${city}</span>` : ""}
+            </div>
+            <h3>${item.cardTitle || item.title}</h3>
+            <div class="property-meta">
+              <div><b>${item.area}</b><span>Sipërfaqja</span></div>
+              <div><b>${item.perAri}</b><span>${item.priceLabel || "Çmimi për ari"}</span></div>
+            </div>
+            <span class="property-more sold-note">E shitur</span>
+          </div>
+        </div>
+      `;
+    }
+
     function propertyCard(item) {
+      if (item.sold) return soldCard(item);
       const note = item.areaNote ? ` · ${item.areaNote}` : "";
       const thumb = item.thumb
         ? `<div class="property-thumb"><img src="${item.thumb}" alt="${item.title}" loading="lazy"></div>`
@@ -2989,7 +3042,7 @@
 
     function renderPortfolio() {
       portfolioGrid.innerHTML = properties.filter(entry => !entry.hidden).map(propertyCard).join("");
-      portfolioGrid.querySelectorAll(".property-card").forEach(card => {
+      portfolioGrid.querySelectorAll(".property-card:not(.is-sold)").forEach(card => {
         card.addEventListener("click", () => openPropertyModal(card.dataset.key));
       });
       portfolioGrid.querySelectorAll("[data-share]").forEach(button => {
@@ -3117,7 +3170,7 @@
 
     function openPropertyModal(key, fromHistory) {
       const item = properties.find(entry => entry.key === key);
-      if (!item || item.hidden) return;
+      if (!item || item.hidden || item.sold) return;
       const planBtn = item.lagje
         ? `<a class="primary" href="${item.planHref}" data-goto-plan>Shiko masterplanin 3D</a>`
         : "";
