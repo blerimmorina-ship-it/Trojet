@@ -129,7 +129,8 @@
             { "@type": "Offer", "name": "Parcela P10 - 6 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "P10", "category": "Truall dhe parcelë rezidenciale", "additionalProperty": { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "600 m² / 6 ari" } } },
             { "@type": "Offer", "name": "Parcela P11 - 6 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "P11", "category": "Truall dhe parcelë rezidenciale", "additionalProperty": { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "600 m² / 6 ari" } } },
             { "@type": "Offer", "name": "Tokë në Lebanë, Prishtinë - 29 ari", "price": "174000", "priceCurrency": "EUR", "availability": "https://schema.org/SoldOut", "itemOffered": { "@type": "Product", "name": "Tokë në Lebanë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "2,897 m² / 29 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-71914043-00058-2" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Prishtinë (Lebanë)" } ] } },
-            { "@type": "Offer", "name": "Parcelë 5 ari në Gllavatin, Prishtinë – Vushtrri (6 parcela, gjithsej 38 ari)", "price": "20000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Gllavatin", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "≈3,800 m² / 38 ari (≈20 m × 190 m)" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70202017-00025-0, P-70202017-00026-0, P-70202017-00027-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Vushtrri (Gllavatin)" } ] } },
+            { "@type": "Offer", "name": "Paketa e plotë: 37 ari në Gllavatin, Prishtinë – Vushtrri (2,000 EUR/ari)", "price": "74000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Gllavatin – paketa e plotë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "37 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70202017-00025-0, P-70202017-00026-0, P-70202017-00027-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Vushtrri (Gllavatin)" } ] } },
+            { "@type": "Offer", "name": "Parcelë 5 ari në Gllavatin, Prishtinë – Vushtrri (6 parcela, gjithsej 37 ari)", "price": "20000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Gllavatin", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "37 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70202017-00025-0, P-70202017-00026-0, P-70202017-00027-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Vushtrri (Gllavatin)" } ] } },
             { "@type": "Offer", "name": "Tokë në Devë, Gjakovë - 12 ari", "price": "30000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Devë", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "1,210 m² / 12 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70705020-00705-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Gjakovë (Devë)" } ] } },
             { "@type": "Offer", "name": "Tokë në Budrikë e Epërme, Viti - 67 ari", "price": "33500", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Budrikë e Epërme", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "6,749 m² / 67 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70101012-00924-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Viti (Budrikë e Epërme)" } ] } },
             { "@type": "Offer", "name": "Tokë në Zhegër, Gjilan - 28 ari", "price": "28000", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemOffered": { "@type": "Product", "name": "Tokë në Zhegër", "category": "Truall / tokë në shitje", "additionalProperty": [ { "@type": "PropertyValue", "name": "Sipërfaqja", "value": "2,898 m² / 28 ari" }, { "@type": "PropertyValue", "name": "Numri kadastral", "value": "P-70403026-04304-0" }, { "@type": "PropertyValue", "name": "Komuna", "value": "Gjilan (Zhegër)" } ] } }
@@ -1473,6 +1474,101 @@
       background: rgba(255, 255, 255, .1);
     }
 
+    /* ---- Oferta e madhe në krye (paketa e plotë e Gllavatinit) ---- */
+    .promo-wrap { grid-column: 1 / -1; }
+    .property-card.promo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid #e4b65e;
+      background: radial-gradient(120% 90% at 100% 100%, #1f4136 0%, #0d1c16 62%);
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(13, 28, 22, .28);
+    }
+    .property-card.promo-card:hover {
+      border-color: #f2cf86;
+      box-shadow: 0 28px 70px rgba(13, 28, 22, .36);
+    }
+    .promo-media { position: relative; min-height: 100%; overflow: hidden; }
+    .promo-media img {
+      display: block; width: 100%; height: 100%; min-height: 320px;
+      object-fit: cover; transition: transform .4s ease;
+    }
+    .property-card.promo-card:hover .promo-media img { transform: scale(1.04); }
+    .promo-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(13,28,22,0) 55%, rgba(13,28,22,.85) 100%);
+    }
+    .promo-ribbon {
+      position: absolute; left: 18px; top: 18px; z-index: 2;
+      padding: 8px 14px; border-radius: 999px;
+      background: #e4b65e; color: #0d1c16;
+      font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .promo-burst {
+      position: absolute; right: 22px; bottom: 22px; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 118px; height: 118px; border-radius: 50%;
+      background: #e5392b; color: #fff; transform: rotate(-10deg);
+      box-shadow: 0 0 0 5px rgba(229,57,43,.28), 0 12px 30px rgba(0,0,0,.4);
+      animation: promoPulse 2.4s ease-in-out infinite;
+    }
+    .promo-burst b { font-family: Manrope, Inter, sans-serif; font-size: 36px; font-weight: 900; line-height: .9; }
+    .promo-burst small { margin-top: 4px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+    @keyframes promoPulse {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(-10deg) scale(1.07); }
+    }
+    @media (prefers-reduced-motion: reduce) { .promo-burst { animation: none; } }
+    .promo-illus {
+      position: absolute; left: 18px; bottom: 18px; z-index: 2;
+      padding: 4px 9px; border-radius: 6px;
+      background: rgba(0,0,0,.55); color: rgba(255,255,255,.88);
+      font-size: 11px; font-weight: 600;
+    }
+    .promo-body { display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 3vw, 34px); }
+    .promo-kicker { color: #e4b65e; font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .property-card.promo-card .promo-title {
+      margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 900;
+      font-size: clamp(30px, 3.6vw, 46px); line-height: 1.02; letter-spacing: -.01em; text-transform: uppercase;
+    }
+    .property-card.promo-card .promo-title em { display: block; font-style: normal; color: #e4b65e; }
+    .promo-price {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      border: 1px solid rgba(228, 182, 94, .5); border-radius: 10px; overflow: hidden;
+    }
+    .promo-price > div { padding: 12px 16px; }
+    .promo-total { background: rgba(228, 182, 94, .12); border-right: 1px solid rgba(228, 182, 94, .35); }
+    .promo-total span, .promo-per s {
+      display: block; color: rgba(255,255,255,.7); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .promo-total b { display: block; margin-top: 4px; font-family: Manrope, Inter, sans-serif; font-size: clamp(32px, 3.6vw, 44px); font-weight: 900; line-height: 1; color: #e4b65e; }
+    .promo-per s { font-size: 18px; letter-spacing: 0; text-decoration-color: #e5392b; text-decoration-thickness: 3px; }
+    .promo-per b { display: block; margin-top: 4px; font-family: Manrope, Inter, sans-serif; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1; }
+    .promo-per small { font-size: 13px; color: rgba(255,255,255,.7); }
+    .promo-text { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.5; }
+    .promo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .promo-chips span {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08); font-size: 12px; font-weight: 800;
+    }
+    .promo-more {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start;
+      margin-top: 2px; padding: 12px 20px; border-radius: 999px;
+      background: #e4b65e; color: #0d1c16; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .promo-more svg { width: 18px; height: 18px; }
+    .promo-wrap .share-fab { top: 16px; right: 16px; }
+    @media (max-width: 860px) {
+      .property-card.promo-card { grid-template-columns: 1fr; }
+      .promo-media img { min-height: 220px; max-height: 300px; }
+      .promo-media::after { background: linear-gradient(180deg, rgba(13,28,22,0) 60%, rgba(13,28,22,.6) 100%); }
+      .promo-burst { width: 96px; height: 96px; right: 14px; bottom: 14px; }
+      .promo-burst b { font-size: 30px; }
+    }
+
     .section.landing {
       border-top: 0;
       padding-top: clamp(36px, 5vw, 64px);
@@ -2629,6 +2725,52 @@
 
     const properties = [
       {
+        key: "gllavatin-paketa",
+        // Oferta e paketës së plotë: shfaqet e para, me kartë të madhe (promoCard).
+        promo: true,
+        kicker: "Gllavatin · Prishtinë – Vushtrri",
+        title: "Gllavatin — Paketa e plotë 37 ari",
+        area: "37 ari",
+        perAri: "€2,000",
+        oldPerAri: "€4,000",
+        priceLabel: "për ari",
+        total: "€74,000",
+        promoHeadline: "E gjithë toka.",
+        promoHeadlineAccent: "Gjysma e çmimit.",
+        promoText: "Kush e blen komplet, i merr të 37 arët me €2,000 për ari në vend të €4,000. Ideale për depo, qendër logjistike ose biznes që do të ndërtojë.",
+        promoChips: ["Blerë nga AKP", "Rrugë e asfaltuar", "Pa agjenci", "23 min nga Ambasada Amerikane"],
+        modalFigures: [
+          { value: "€74,000", label: "Paketa e plotë · 37 ari" },
+          { value: "€2,000", label: "Për ari (ishte €4,000)" },
+          { value: "−50%", label: "Për ari, vetëm komplet" }
+        ],
+        ref: "3 parcela · P-70202017-00025/26/27-0",
+        modalTitle: "Paketa e plotë – 37 ari",
+        subtitle: "E gjithë toka, gjysma e çmimit për ari",
+        kickerLarge: true,
+        descList: [
+          "Të 37 arët komplet: €74,000",
+          "€2,000 për ari në vend të €4,000 (−50%), vetëm për blerjen e të gjithë pronës",
+          "Ideale për depo, qendër logjistike, sallon, punëtori ose investim afatgjatë",
+          "Qasje direkte në rrugë të asfaltuar",
+          "Blerë nga AKP me dokumente të rregullta",
+          "Shitet direkt nga pronari, pa shpenzime agjencie",
+          "Vetëm 23 minuta nga Ambasada Amerikane",
+          "33 minuta nga Prishtina Qendër (23 km përmes Obiliqit)",
+          "Vetëm një blerës e merr të gjithë pronën"
+        ],
+        descNote: "Vizualizimi i depos është ilustrues dhe nuk paraqet ndërtim ekzistues. Shitet vetëm toka.",
+        callLine: "Për blerës seriozë, telefononi sot: +383 49 594 939",
+        thumb: "web-prezantim-assets/parcela/gllavatin-paketa-logjistike.jpg",
+        images: [
+          "web-prezantim-assets/parcela/gllavatin-paketa-logjistike.jpg",
+          "web-prezantim-assets/parcela/gllavatin-6-parcela.webp",
+          "web-prezantim-assets/parcela/gllavatin-harta-23km.jpg",
+          "web-prezantim-assets/parcela/gllavatin-foto-toka.jpg"
+        ],
+        mapHref: "https://goo.gl/maps/fMWXRLxi2hnZ4B4U8"
+      },
+      {
         key: "lagje",
         lagje: true,
         // Në proces të parcelizimit: karta shfaqet e hijezuar lehtë me vulë dhe nuk hapet.
@@ -2750,12 +2892,12 @@
         key: "gllavatin",
         kicker: "Prishtinë – Vushtrri",
         title: "Tokë në Gllavatin",
-        area: "38 ari",
+        area: "37 ari",
         perAri: "€20,000",
         priceLabel: "Parcela 5 ari · 4 këste",
         total: "6 parcela",
         modalFigures: [
-          { value: "38 ari", label: "Total prona" },
+          { value: "37 ari", label: "Total prona" },
           { value: "6 parcela", label: "5 × 5 ari · 1 × 4 ari" },
           { value: "€20,000", label: "Parcela 5 ari · 4 ari €16,000" }
         ],
@@ -2776,7 +2918,8 @@
           "Ideale për shtëpi familjare",
           "Vetëm 33 minuta nga Prishtina Qendër (23 km përmes Obiliqit)",
           "Ose 40 minuta (30 km) përmes Millosheves – rrethi i Pestovës",
-          "Gjithsej vetëm 38 ari, pra numri i parcelave është i kufizuar"
+          "Gjithsej vetëm 37 ari, pra numri i parcelave është i kufizuar",
+          "Ose bleje të gjithën: 37 ari për €74,000 (€2,000/ari)"
         ],
         callLine: "Për blerës seriozë, telefononi sot: +383 49 594 939",
         video: "web-prezantim-assets/video/gllavatin-story-6-parcela.mp4",
@@ -3098,7 +3241,38 @@
       `;
     }
 
+    function promoCard(item) {
+      const chips = (item.promoChips || []).map(chip => `<span>${chip}</span>`).join("");
+      return `
+        <div class="property-card-wrap promo-wrap">
+          <button type="button" class="property-card promo-card" data-key="${item.key}">
+            <div class="promo-media">
+              <img src="${item.thumb}" alt="${item.title}" loading="eager">
+              <span class="promo-ribbon">Ofertë e re · Paketa e plotë</span>
+              <span class="promo-burst"><b>−50%</b><small>për ari</small></span>
+              <span class="promo-illus">Vizualizim ilustrues · shitet vetëm toka</span>
+            </div>
+            <div class="promo-body">
+              <span class="promo-kicker">${item.kicker}</span>
+              <h3 class="promo-title">${item.promoHeadline}<em>${item.promoHeadlineAccent}</em></h3>
+              <div class="promo-price">
+                <div class="promo-total"><span>${item.area} komplet</span><b>${item.total}</b></div>
+                <div class="promo-per"><s>${item.oldPerAri}</s><b>${item.perAri}<small> / ari</small></b></div>
+              </div>
+              <p class="promo-text">${item.promoText}</p>
+              <div class="promo-chips">${chips}</div>
+              <span class="promo-more">Shiko ofertën
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </button>
+          <button type="button" class="share-btn share-fab" data-share="${item.key}" aria-label="Shpërndaje: ${item.title}" title="Shpërndaje këtë ofertë">${shareIcon}</button>
+        </div>
+      `;
+    }
+
     function propertyCard(item) {
+      if (item.promo) return promoCard(item);
       if (item.sold) return soldCard(item);
       if (item.inProcess) return processCard(item);
       const note = item.areaNote ? ` · ${item.areaNote}` : "";
