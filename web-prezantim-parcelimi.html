@@ -3318,7 +3318,14 @@
     }
 
     function renderPortfolio() {
-      portfolioGrid.innerHTML = properties.filter(entry => !entry.hidden).map(propertyCard).join("");
+      // Renditja: oferta (promo) e para, pastaj pronat në shitje,
+      // në fund ato në proces të parcelizimit dhe të shiturat.
+      const rank = entry => entry.promo ? 0 : entry.inProcess ? 2 : entry.sold ? 3 : 1;
+      const shown = properties.filter(entry => !entry.hidden)
+        .map((entry, index) => ({ entry, index }))
+        .sort((a, b) => rank(a.entry) - rank(b.entry) || a.index - b.index)
+        .map(({ entry }) => entry);
+      portfolioGrid.innerHTML = shown.map(propertyCard).join("");
       portfolioGrid.querySelectorAll(".property-card:not(.is-sold):not(.is-process)").forEach(card => {
         card.addEventListener("click", () => openPropertyModal(card.dataset.key));
       });
@@ -3559,9 +3566,11 @@
         if (nextBtn) nextBtn.addEventListener("click", event => { event.stopPropagation(); galleryNext(); });
         setGalleryImage(0);
       }
+      propertyModal.classList.add("open");
+      // Pas "open" (display:flex): kur është i fshehur, scrollTop nuk ka efekt dhe në
+      // telefon prona e re hapej e rrëshqitur poshtë, aty ku mbeti e mëparshmja.
       propertyModal.scrollTop = 0;
       propertyModal.querySelector(".modal").scrollTop = 0;
-      propertyModal.classList.add("open");
       propertyModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       // Push a shareable URL (e.g. #prona-lebane) so the property is deep-linkable
